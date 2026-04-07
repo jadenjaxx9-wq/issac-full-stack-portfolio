@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Issac Benjimen · BCA Student Portfolio</title>
+  <!-- Google Fonts & simple reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* navigation */
+    nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      padding: 1rem 0;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.7rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #1e2b6e, #2563eb);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .logo span {
+      color: #3b82f6;
+      background: none;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #1e293b;
+      transition: color 0.2s;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover {
+      color: #2563eb;
+    }
+
+    /* buttons & common */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      padding: 0.6rem 1.4rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      color: #0f172a;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #1e293b;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    section {
+      padding: 5rem 0;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60%;
+      height: 3px;
+      background: #2563eb;
+      border-radius: 4px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4rem 0 3rem 0;
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .hero-content {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .badge {
+      background: #e0e7ff;
+      color: #1e40af;
+      padding: 0.25rem 0.9rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+
+    .hero-content h1 {
+      font-size: 3.3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin: 0.5rem 0 0.5rem;
+    }
+
+    .highlight {
+      color: #2563eb;
+    }
+
+    .hero-desc {
+      font-size: 1.2rem;
+      color: #334155;
+      margin: 1rem 0 1.8rem;
+      max-width: 500px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 1.8rem;
+      margin-top: 1rem;
+    }
+
+    .stat-item h3 {
+      font-size: 1.8rem;
+      font-weight: 800;
+    }
+
+    .hero-visual {
+      flex: 0.8;
+      background: linear-gradient(145deg, #eef2ff, #ffffff);
+      border-radius: 42px;
+      padding: 1rem;
+      text-align: center;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+    }
+
+    .code-icon {
+      font-size: 8rem;
+      color: #2563eb;
+      opacity: 0.9;
+    }
+
+    /* about + details card */
+    .about-card {
+      background: white;
+      border-radius: 32px;
+      padding: 2rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.03);
+      border: 1px solid #eef2ff;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: #f8fafd;
+      padding: 1rem 1.2rem;
+      border-radius: 28px;
+      transition: all 0.2s;
+    }
+
+    .info-item i {
+      font-size: 1.7rem;
+      color: #2563eb;
+      width: 40px;
+    }
+
+    .info-item strong {
+      font-weight: 700;
+      display: block;
+      font-size: 0.85rem;
+      color: #475569;
+    }
+
+    .info-item p {
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    /* skills */
+    .skills-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .skill-tag {
+      background: #eef2ff;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #1e293b;
+      transition: 0.1s;
+    }
+
+    /* projects / dummy projects (academic) */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.8rem;
+      margin-top: 2rem;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 28px;
+      padding: 1.6rem;
+      transition: all 0.25s;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: #cbd5e1;
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+    }
+
+    .project-icon {
+      font-size: 2.2rem;
+      color: #2563eb;
+      margin-bottom: 1rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    .mini-tag {
+      background: #f1f5f9;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+
+    /* contact & footer */
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-between;
+      background: white;
+      border-radius: 32px;
+      padding: 2rem;
+      border: 1px solid #eef2ff;
+    }
+
+    .contact-info h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin: 1rem 0;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.8rem;
+    }
+
+    .social-links a {
+      background: #f1f5f9;
+      width: 42px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 60px;
+      color: #1e293b;
+      font-size: 1.3rem;
+      transition: 0.2s;
+    }
+
+    .social-links a:hover {
+      background: #2563eb;
+      color: white;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 2rem 0;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 680px) {
+      .nav-container {
+        flex-direction: column;
+      }
+      .hero-content h1 {
+        font-size: 2.4rem;
+      }
+      .hero-grid {
+        flex-direction: column;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-container">
+    <div class="logo">Issac<span>Benjimen</span></div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Get in touch</a>
+  </div>
+</nav>
+
+<main>
+  <!-- Hero Section (home) -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="badge"><i class="fas fa-graduation-cap"></i> BCA Student · 25BCAA30</div>
+        <h1>Issac <span class="highlight">Benjimen</span></h1>
+        <p class="hero-desc">Aspiring software developer & creative problem solver. Passionate about building elegant digital experiences and exploring emerging tech.</p>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <a href="#projects" class="btn btn-primary"><i class="fas fa-code"></i> View work</a>
+          <a href="#contact" class="btn btn-outline"><i class="fas fa-envelope"></i> Contact me</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item"><h3>++</h3><p>Projects</p></div>
+          <div class="stat-item"><h3>BCA'26</h3><p>Current year</p></div>
+          <div class="stat-item"><h3>25BCAA30</h3><p>University ID</p></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <i class="fas fa-laptop-code code-icon"></i>
+        <p style="margin-top: 10px; font-weight: 500;">"Code · Create · Innovate"</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About + details (personal & student) -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About me</h2>
+      <div class="about-card">
+        <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">Hi, I'm <strong>Issac Benjimen</strong>, a passionate BCA student (ID: 25BCAA30) with a strong foundation in computer applications, programming, and web development. I love turning ideas into functional, user-friendly software and constantly learning new technologies to stay ahead.</p>
+        <div class="info-grid">
+          <div class="info-item"><i class="fas fa-id-card"></i><div><strong>Full name</strong><p>Issac Benjimen</p></div></div>
+          <div class="info-item"><i class="fas fa-graduation-cap"></i><div><strong>Course</strong><p>Bachelor of Computer Applications (BCA)</p></div></div>
+          <div class="info-item"><i class="fas fa-qrcode"></i><div><strong>University Roll No.</strong><p>25BCAA30</p></div></div>
+          <div class="info-item"><i class="fas fa-calendar-alt"></i><div><strong>Current year</strong><p>1st / 2nd Year (2025–2028)</p></div></div>
+          <div class="info-item"><i class="fas fa-map-marker-alt"></i><div><strong>Location</strong><p>India · Remote friendly</p></div></div>
+          <div class="info-item"><i class="fas fa-heart"></i><div><strong>Interests</strong><p>Web dev, DSA, UI/UX, Open Source</p></div></div>
+        </div>
+        <div style="margin-top: 1.8rem;">
+          <h3 style="margin-bottom: 12px; font-size: 1.2rem;">Tech & tools I work with</h3>
+          <div class="skills-wrapper">
+            <span class="skill-tag">HTML5/CSS3</span>
+            <span class="skill-tag">JavaScript (ES6+)</span>
+            <span class="skill-tag">React.js</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">Git & GitHub</span>
+            <span class="skill-tag">Figma</span>
+            <span class="skill-tag">Tailwind CSS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section: sample academic / creative projects -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Academic & creative projects</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-chalkboard-user"></i></div>
+          <h3>Student Hub Portal</h3>
+          <p>A responsive platform for BCA students to share notes, view events, and track assignments. Built with HTML/CSS and vanilla JS.</p>
+          <div class="project-tags"><span class="mini-tag">HTML/CSS</span><span class="mini-tag">JS</span><span class="mini-tag">LocalStorage</span></div>
+        </div>
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-chart-line"></i></div>
+          <h3>Attendance Manager</h3>
+          <p>Simple CRUD web app to manage student attendance records using IndexedDB. Demonstrates core frontend data handling.</p>
+          <div class="project-tags"><span class="mini-tag">JavaScript</span><span class="mini-tag">PWA-ready</span></div>
+        </div>
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-calculator"></i></div>
+          <h3>Expense Tracker CLI & Web</h3>
+          <p>Full-stack mini project using Node.js and MongoDB (basic). Helps track daily expenses with visualization.</p>
+          <div class="project-tags"><span class="mini-tag">Node.js</span><span class="mini-tag">MongoDB</span><span class="mini-tag">EJS</span></div>
+        </div>
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-brain"></i></div>
+          <h3>Portfolio 2025</h3>
+          <p>Minimal, modern portfolio website (this one!) — highlighting my work and student identity with smooth UI.</p>
+          <div class="project-tags"><span class="mini-tag">HTML/CSS</span><span class="mini-tag">Flex/Grid</span><span class="mini-tag">Responsive</span></div>
+        </div>
+      </div>
+      <div style="margin-top: 2rem; text-align: center;">
+        <a href="#" class="btn btn-outline"><i class="fab fa-github"></i> See more on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact + extra info (university details) -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Let's connect</h2>
+      <div class="contact-flex">
+        <div class="contact-info">
+          <h3>Get in touch</h3>
+          <p>I'm open to collaborations, internships, or just a tech chat. Feel free to reach out!</p>
+          <div class="contact-detail"><i class="fas fa-envelope fa-fw" style="color:#2563eb; font-size:1.3rem;"></i> <span>issac.benjimen@bcauniversity.edu.in</span></div>
+          <div class="contact-detail"><i class="fas fa-phone-alt fa-fw" style="color:#2563eb;"></i> <span>+91 98765 43210</span></div>
+          <div class="contact-detail"><i class="fas fa-id-badge"></i> <span>Student ID: 25BCAA30</span></div>
+          <div class="social-links">
+            <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div style="flex:1; min-width: 200px;">
+          <form id="contact-form" action="#" method="post" style="display: flex; flex-direction: column; gap: 1rem;">
+            <input type="text" name="name" placeholder="Your name" style="padding: 12px 16px; border-radius: 40px; border: 1px solid #cbd5e1; font-family: inherit;" required>
+            <input type="email" name="email" placeholder="Email address" style="padding: 12px 16px; border-radius: 40px; border: 1px solid #cbd5e1;" required>
+            <textarea name="message" rows="3" placeholder="Message..." style="padding: 12px 16px; border-radius: 28px; border: 1px solid #cbd5e1; font-family: inherit;" required></textarea>
+            <button type="submit" class="btn btn-primary" style="width: fit-content;"><i class="fas fa-paper-plane"></i> Send message</button>
+          </form>
+          <p style="font-size: 0.75rem; margin-top: 1rem; color: #475569;"><i class="fas fa-shield-alt"></i> No spam, just conversation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2025 Issac Benjimen (25BCAA30) — BCA Student Portfolio. Crafted with <i class="fas fa-heart" style="color:#f97316;"></i> & modern web.</p>
+    <p style="margin-top: 0.5rem; font-size: 0.85rem;">📍 Showcasing creativity, code, and ambition. | Total Visitors: <span id="visitor-count">0</span></p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<!-- simple smooth scroll behavior -->
+<script>
+  (function() {
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId === "#" || targetId === "") return;
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          e.preventDefault();
+          targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // simple console greeting
+    console.log("✨ Issac Benjimen portfolio — BCA Student (25BCAA30)");
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Issac Benjimen Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: linear-gradient(135deg, #1e2b6e, #2563eb);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .stats {
+            display: flex;
+            gap: 2rem;
+            margin: 2rem 0;
+            justify-content: center;
+        }
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            flex: 1;
+            max-width: 200px;
+        }
+        .stat-card h3 {
+            margin: 0;
+            font-size: 2rem;
+            color: #2563eb;
+        }
+        .stat-card p {
+            margin: 0.5rem 0 0;
+            color: #64748b;
+        }
+        .admin-section {
+            background: white;
+            margin: 2rem 0;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .refresh-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .refresh-btn:hover {
+            background: #1d4ed8;
+        }
+        .message {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        .message h3 {
+            margin: 0 0 0.5rem;
+            color: #1e293b;
+        }
+        .message p {
+            margin: 0 0 0.5rem;
+            color: #475569;
+        }
+        .message small {
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+        .no-messages {
+            text-align: center;
+            color: #64748b;
+            padding: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Admin Dashboard</h1>
+            <p>Manage Contact Messages for Issac Benjimen Portfolio</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="stats">
+            <div class="stat-card">
+                <h3 id="message-count">0</h3>
+                <p>Total Messages</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="visitor-count-admin">0</h3>
+                <p>Total Visitors</p>
+            </div>
+        </div>
+
+        <section class="admin-section">
+            <div class="section-header">
+                <h2>Contact Messages</h2>
+                <button class="refresh-btn" onclick="loadMessages()">Refresh</button>
+            </div>
+            <div id="messages-container">
+                <p class="no-messages">Loading messages...</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
